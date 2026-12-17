@@ -1,0 +1,4 @@
+host,sector,country,name
+# One public website per line. Only list sites anyone can open in a browser.
+# sector: government, bank, university, media, ngo, health, telecom, other
+example.org,other,XX,Example placeholder
