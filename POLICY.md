@@ -20,3 +20,7 @@ Quantum Clock measures public websites the same way a visitor's browser meets th
 - Public reports show sector totals by default. Site-by-site results are published only after private notice.
 - Any site owner can ask to be removed from future scans.
 - `python -m quantum_clock letters` writes one draft letter per site, in Arabic, French or English. It never sends anything: each letter is reviewed and sent by a person.
+
+## Website live check
+
+The website's "check a website" box follows the same rules: one greeting per request, only public website names on port 443, no storage of who checked what or the results. The page asks visitors to check only sites they run or are allowed to look at. Totals for a region come only from the command-line tool's scans, under the disclosure rules above, never from visitors' checks.

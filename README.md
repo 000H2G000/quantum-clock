@@ -44,6 +44,32 @@ python -m quantum_clock letters results.jsonl --lang fr --sender "Your Name" --c
 
 Reports show totals by default. Add `--show-hosts` only after each institution has had its result privately.
 
+## Website
+
+`public/` is a small website in Arabic, French and English that explains the problem, offers a free review and partnership to institutions, shows how to check a server yourself, and has a live "check a website" box. The box calls `api/check.py`, which runs the same single greeting as the command-line tool.
+
+Limits on the live check (see `quantum_clock/web.py`):
+
+- only a website name is accepted, not an IP address, another port or a path;
+- every address the name points to must be public, so it can't be aimed at private or internal networks;
+- it connects to the address it checked, so the name can't be switched in between;
+- one greeting and one certificate read, 5-second timeouts, about 10 checks a minute per visitor;
+- results are not stored or logged.
+
+Run it on your computer:
+
+```bash
+python tools/devserver.py      # then open http://127.0.0.1:8000
+```
+
+### Deploy on Vercel
+
+1. Sign in at vercel.com with GitHub and choose **Add New → Project**.
+2. Import `quantum-clock`. Leave **Framework Preset** as **Other**, with no build command. `vercel.json` already sets the output folder to `public` and the function settings.
+3. Press **Deploy**. The site appears at a `*.vercel.app` address.
+4. To show an email address on the contact button, set `CONTACT_EMAIL` in `public/config.js` and push. Left empty, the button opens a GitHub issue instead.
+5. Recommended: in the project's **Firewall** settings, add a rate-limit rule for `/api/check`, since the built-in limit is only per running copy.
+
 ## Demo
 
 The files in [docs/](docs/) were made by the real tool against local test servers set up to behave like a post-quantum site, a classical TLS 1.3 site, a TLS 1.2 site and a site with a weak, expiring certificate. The names and numbers are not real measurements.
@@ -70,6 +96,7 @@ The handshake tests start a Go TLS server on 127.0.0.1 in four modes (post-quant
 - [x] Reports in English, French and Arabic, CSV export
 - [x] Change tracking between scans
 - [x] Private disclosure letters
+- [x] Website in three languages with a live check, ready for Vercel
 - [ ] Reviewed list of public Tunisian sites by sector, with partners
 - [ ] Migration kit in Arabic, French and English for nginx, Apache and hosting panels
 - [ ] Public dashboard that updates after each scan
