@@ -1,0 +1,30 @@
+Préparation post-quantique de Demo University A
+
+À l'équipe informatique et sécurité de Demo University A,
+
+Je m'appelle [your name]. Je mène Quantum Clock, un projet ouvert qui mesure la préparation des sites web publics d'Afrique du Nord face aux ordinateurs quantiques. Le 2026-12-17, l'outil a envoyé à demo-uni-a.test une seule salutation TLS standard, la même qu'envoie un navigateur web. Rien d'autre n'a été testé.
+
+Résultat : note C, TLS 1.2 ou plus ancien : le post-quantique n'est pas encore possible.
+
+Ce que cela signifie :
+- Le trafic enregistré aujourd'hui pourrait être déchiffré plus tard par un ordinateur quantique (« collecter maintenant, déchiffrer plus tard »).
+- Le serveur n'utilise pas TLS 1.3, nécessaire à l'échange de clés post-quantique.
+- Le certificat expire dans moins de trois semaines.
+- La signature du certificat est classique. Les autorités publiques n'émettent pas encore de certificats post-quantiques, c'est donc normal pour l'instant.
+
+Étapes suggérées :
+1. Activez d'abord TLS 1.3 :
+   nginx: ssl_protocols TLSv1.2 TLSv1.3;
+   Apache: SSLProtocol -all +TLSv1.2 +TLSv1.3
+2. Utilisez OpenSSL 3.5 ou plus récent, ou un serveur compilé avec, qui prend en charge le groupe hybride X25519MLKEM768.
+3. Dans nginx, proposez d'abord le groupe hybride :
+   ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+4. Dans Apache, proposez d'abord le groupe hybride :
+   SSLOpenSSLConfCmd Curves X25519MLKEM768:X25519:prime256v1
+
+Ce résultat vous est communiqué en privé. Aucun résultat site par site ne sera publié avant le 2027-09-01, et vous pouvez demander à être exclus des prochains relevés à tout moment.
+La méthode et le code sont publics ici : https://github.com/000H2G000/quantum-clock
+Pour toute question, vous pouvez me joindre à [your email].
+
+Cordialement,
+[your name]

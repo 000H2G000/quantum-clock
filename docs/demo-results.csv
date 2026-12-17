@@ -1,0 +1,9 @@
+host,sector,country,name,grade,tls_version,group,post_quantum,hosting,hosting_provider,cert_key,cert_key_bits,cert_issuer,cert_expires,error,checked_at
+demo-bank-a.test,bank,XX,Demo Bank A,B,TLS 1.3,x25519,False,local,,RSA,1024,Old Test CA,2026-12-22,,2026-12-17T22:37:28+00:00
+demo-bank-b.test,bank,XX,Demo Bank B,B,TLS 1.3,x25519,False,local,,ECDSA,256,test.local,2026-12-17,,2026-12-17T22:37:28+00:00
+demo-ministry-a.test,government,XX,Demo Ministry A,A,TLS 1.3,X25519MLKEM768,True,local,,ECDSA,256,test.local,2026-12-17,,2026-12-17T22:37:27+00:00
+demo-ministry-b.test,government,XX,Demo Ministry B,B,TLS 1.3,x25519,False,local,,ECDSA,256,test.local,2026-12-17,,2026-12-17T22:37:27+00:00
+demo-ministry-c.test,government,XX,Demo Ministry C,C,TLS 1.2,,False,local,,ECDSA,256,test.local,2026-12-17,,2026-12-17T22:37:28+00:00
+demo-ngo-a.test,ngo,XX,Demo NGO A,A,TLS 1.3,X25519MLKEM768,True,local,,ECDSA,256,test.local,2026-12-17,,2026-12-17T22:37:28+00:00
+demo-ngo-b.test,ngo,XX,Demo NGO B,A,TLS 1.3,X25519MLKEM768,True,local,,ECDSA,256,test.local,2026-12-17,,2026-12-17T22:37:28+00:00
+demo-uni-a.test,university,XX,Demo University A,C,TLS 1.2,,False,local,,ECDSA,256,test.local,2026-12-17,,2026-12-17T22:37:28+00:00

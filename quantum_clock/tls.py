@@ -62,6 +62,7 @@ class HandshakeResult:
     post_quantum: bool = False
     hello_retry: bool = False
     cipher_suite: int | None = None
+    ip: str | None = None
     error: str | None = None
     notes: list[str] = field(default_factory=list)
 
@@ -216,6 +217,7 @@ def check_host(host: str, port: int = 443, timeout: float = 8.0,
     try:
         with socket.create_connection((connect_host or host, port), timeout=timeout) as sock:
             sock.settimeout(timeout)
+            result.ip = sock.getpeername()[0]
             sock.sendall(build_client_hello(host))
             kind, data = _read_first_handshake_message(sock)
             if kind == "alert":

@@ -1,0 +1,27 @@
+Post-quantum readiness of Demo Bank A
+
+To the IT and security team of Demo Bank A,
+
+My name is [your name]. I run Quantum Clock, an open project that measures how ready public websites in North Africa are for quantum computers. On 2026-12-17, the tool sent demo-bank-a.test one standard TLS greeting, the same one a web browser sends. Nothing else was tested.
+
+Result: grade B, TLS 1.3, but classical key exchange only.
+
+What this means:
+- Traffic recorded today could be decrypted later by a quantum computer ("harvest now, decrypt later").
+- The certificate uses an RSA key shorter than 2048 bits.
+- The certificate expires within three weeks.
+- The certificate signature is classical. Public authorities don't issue post-quantum certificates yet, so this is expected for now.
+
+Suggested steps:
+1. Use OpenSSL 3.5 or newer, or a server built on it, which supports the hybrid group X25519MLKEM768.
+2. In nginx, offer the hybrid group first:
+   ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+3. In Apache, offer the hybrid group first:
+   SSLOpenSSLConfCmd Curves X25519MLKEM768:X25519:prime256v1
+
+This result is shared with you privately. Site-by-site results will not be published before 2027-09-01, and you can ask to be left out of future checks at any time.
+The method and the code are public here: https://github.com/000H2G000/quantum-clock
+For questions, you can reach me at [your email].
+
+Kind regards,
+[your name]

@@ -1,0 +1,30 @@
+Post-quantum readiness of Demo Ministry C
+
+To the IT and security team of Demo Ministry C,
+
+My name is [your name]. I run Quantum Clock, an open project that measures how ready public websites in North Africa are for quantum computers. On 2026-12-17, the tool sent demo-ministry-c.test one standard TLS greeting, the same one a web browser sends. Nothing else was tested.
+
+Result: grade C, TLS 1.2 or older, so post-quantum is not possible yet.
+
+What this means:
+- Traffic recorded today could be decrypted later by a quantum computer ("harvest now, decrypt later").
+- The server does not use TLS 1.3, which post-quantum key exchange needs.
+- The certificate expires within three weeks.
+- The certificate signature is classical. Public authorities don't issue post-quantum certificates yet, so this is expected for now.
+
+Suggested steps:
+1. Turn on TLS 1.3 first:
+   nginx: ssl_protocols TLSv1.2 TLSv1.3;
+   Apache: SSLProtocol -all +TLSv1.2 +TLSv1.3
+2. Use OpenSSL 3.5 or newer, or a server built on it, which supports the hybrid group X25519MLKEM768.
+3. In nginx, offer the hybrid group first:
+   ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+4. In Apache, offer the hybrid group first:
+   SSLOpenSSLConfCmd Curves X25519MLKEM768:X25519:prime256v1
+
+This result is shared with you privately. Site-by-site results will not be published before 2027-09-01, and you can ask to be left out of future checks at any time.
+The method and the code are public here: https://github.com/000H2G000/quantum-clock
+For questions, you can reach me at [your email].
+
+Kind regards,
+[your name]

@@ -7,6 +7,7 @@ Quantum Clock measures public websites the same way a visitor's browser meets th
 - Sends one standard TLS ClientHello, the greeting every browser sends.
 - Reads the server's first reply to learn the TLS version and which key exchange it picked.
 - Optionally opens one more normal TLS connection to read the public certificate.
+- Optionally asks the DNS resolver for the name of the server's IP address (a reverse lookup, like `nslookup`), to tell whether the site sits behind a global CDN or cloud. This never touches the site itself.
 - Closes the connection. No pages are requested, no logins are tried, nothing is guessed or fuzzed.
 
 ## Limits
@@ -18,3 +19,4 @@ Quantum Clock measures public websites the same way a visitor's browser meets th
 - Before anything is published, each institution gets its own result privately, with time to respond.
 - Public reports show sector totals by default. Site-by-site results are published only after private notice.
 - Any site owner can ask to be removed from future scans.
+- `python -m quantum_clock letters` writes one draft letter per site, in Arabic, French or English. It never sends anything: each letter is reviewed and sent by a person.

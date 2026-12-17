@@ -1,0 +1,27 @@
+Préparation post-quantique de Demo Bank A
+
+À l'équipe informatique et sécurité de Demo Bank A,
+
+Je m'appelle [your name]. Je mène Quantum Clock, un projet ouvert qui mesure la préparation des sites web publics d'Afrique du Nord face aux ordinateurs quantiques. Le 2026-12-17, l'outil a envoyé à demo-bank-a.test une seule salutation TLS standard, la même qu'envoie un navigateur web. Rien d'autre n'a été testé.
+
+Résultat : note B, TLS 1.3, mais échange de clés classique uniquement.
+
+Ce que cela signifie :
+- Le trafic enregistré aujourd'hui pourrait être déchiffré plus tard par un ordinateur quantique (« collecter maintenant, déchiffrer plus tard »).
+- Le certificat utilise une clé RSA de moins de 2048 bits.
+- Le certificat expire dans moins de trois semaines.
+- La signature du certificat est classique. Les autorités publiques n'émettent pas encore de certificats post-quantiques, c'est donc normal pour l'instant.
+
+Étapes suggérées :
+1. Utilisez OpenSSL 3.5 ou plus récent, ou un serveur compilé avec, qui prend en charge le groupe hybride X25519MLKEM768.
+2. Dans nginx, proposez d'abord le groupe hybride :
+   ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+3. Dans Apache, proposez d'abord le groupe hybride :
+   SSLOpenSSLConfCmd Curves X25519MLKEM768:X25519:prime256v1
+
+Ce résultat vous est communiqué en privé. Aucun résultat site par site ne sera publié avant le 2027-09-01, et vous pouvez demander à être exclus des prochains relevés à tout moment.
+La méthode et le code sont publics ici : https://github.com/000H2G000/quantum-clock
+Pour toute question, vous pouvez me joindre à [your email].
+
+Cordialement,
+[your name]
